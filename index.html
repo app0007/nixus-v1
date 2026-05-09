@@ -1,16 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Nixus V1</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIXUS V1</title>
+    <style>
+        body { 
+            background: #000; 
+            color: #0f0; 
+            font-family: 'Courier New', Courier, monospace; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+        }
+        h1 { 
+            text-shadow: 0 0 15px #0f0; 
+            letter-spacing: 5px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        #init-btn { 
+            background: #000; 
+            color: #0f0; 
+            border: 2px solid #0f0; 
+            padding: 20px; 
+            width: 100%;
+            margin-bottom: 20px; 
+            cursor: pointer; 
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            width: 100%; 
+        }
+        .grid button { 
+            background: #111; 
+            color: #0f0; 
+            border: 1px solid #0f0; 
+            padding: 15px; 
+            cursor: pointer; 
+            font-size: 12px;
+        }
+        .reboot { 
+            border-color: #f00 !important; 
+            color: #f00 !important; 
+        }
+        footer { 
+            margin-top: 30px; 
+            font-size: 10px; 
+            color: #555; 
+        }
+    </style>
 </head>
-<body style="margin:0; background:#000; color:#0f0; font-family:monospace;">
-    <div id="root">
-        <div style="height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; border:5px solid #0f0; box-sizing:border-box;">
-            <h1 style="font-size:3rem; text-shadow:0 0 10px #0f0;">NIXUS V1</h1>
-            <p style="color:#fff;">SYSTEM STATUS: ONLINE</p>
-            <button style="background:#111; color:#0f0; border:1px solid #0f0; padding:15px 30px; cursor:pointer;">INITIALIZE EXECUTOR</button>
+<body>
+
+    <div class="container">
+        <h1>NIXUS V1</h1>
+        
+        <button id="init-btn">INITIALIZE EXECUTOR</button>
+
+        <div class="grid">
+            <button onclick="alert('Injecting...')">INJECT</button>
+            <button onclick="alert('Loading Scripts...')">SCRIPTS</button>
+            <button onclick="alert('Opening Settings...')">SETTINGS</button>
+            <button onclick="location.reload()" class="reboot">REBOOT</button>
         </div>
+
+        <footer>DEVELOPED BY NIXUS TEAM</footer>
     </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
